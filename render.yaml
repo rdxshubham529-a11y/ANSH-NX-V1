@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: ansh-nx-v1-secure
+    runtime: docker
+    plan: free
+    healthCheckPath: /api/health
+    envVars:
+      - key: SESSION_SECRET
+        generateValue: true
+      - key: ADMIN_PASSCODE
+        sync: false
+      - key: COOKIE_SECURE
+        value: "true"
